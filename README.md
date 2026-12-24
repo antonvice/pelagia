@@ -3,7 +3,9 @@ A living ASCII wallpaper engine.
 
 **Habitat 01:** an emerald cyberpunk aquarium. A luminous jellyfish drifts and turns through the tank while fish swim, compete for food, and navigate plants, stones and rising bubbles. This is a real procedural simulation, not a repeating video.
 
-![Habitat 01, cyberpunk palette](docs/habitat-01.png)
+[![Habitat 01, cyberpunk palette](preview.png)](https://github.com/antonvice/pelagia/releases)
+
+[Watch the animated wallpaper and code reel](https://github.com/antonvice/pelagia/releases).
 
 ## Install on Omarchy / Hyprland
 
@@ -38,6 +40,26 @@ pelagia run --scene aquarium --theme cyberpunk --render-width 1920 --fps 60 --bo
 ```
 
 Stop a managed renderer before launching a manual instance. For an OLED display, keep normal display sleep and panel maintenance enabled. Use `--no-hud` for a less static visual.
+
+## Remove from Omarchy / Hyprland
+
+Stop the renderer first. If you added the optional autostart line above, remove that line from your own Hyprland config, then remove the optional bar plugin:
+
+```sh
+~/.local/bin/pelagia control stop
+omarchy plugin remove antonvice.pelagia
+```
+
+The plugin removal command asks for confirmation. Skip it if you never installed the widget. To remove the renderer installed by this repository, verify the managed launcher marker, then remove the user-local launcher and its dedicated virtual environment:
+
+```sh
+if grep -qx '# Managed by Pelagia' "$HOME/.local/bin/pelagia"; then
+  rm -- "$HOME/.local/bin/pelagia"
+  rm -rf -- "${XDG_DATA_HOME:-$HOME/.local/share}/pelagia/venv"
+fi
+```
+
+This leaves your preferences in `${XDG_CONFIG_HOME:-$HOME/.config}/pelagia/settings.json` and leaves your previous wallpaper and other plugins intact. If you installed with `uv tool install .` instead, use `uv tool uninstall pelagia-wallpaper`.
 
 ## Export videos and stills (macOS/Linux)
 

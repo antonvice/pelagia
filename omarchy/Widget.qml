@@ -4,24 +4,35 @@ import Quickshell.Io
 
 Item {
     id: root
-    property string omarchyPath: ""
-    property var shell
-    property var manifest
-    property var pluginRegistry
-    property var barWidgetRegistry
-    implicitWidth: label.implicitWidth + 16
+
+    // Omarchy's host injects the scoped PluginBarApi into this property.
+    property QtObject bar: null
+    property string moduleName: "antonvice.pelagia"
+    property string fixedEdge: "center"
+    property bool inTraySection: false
+    property bool acceptsUnderFullscreen: true
+    property bool underFullscreen: false
+    readonly property bool vertical: bar ? bar.vertical : false
+    readonly property color barForeground: bar ? bar.barForeground : "#c4ffe4"
+
+    implicitWidth: label.implicitWidth + (vertical ? 8 : 16)
     implicitHeight: label.implicitHeight + 8
+
     Text {
         id: label
         anchors.centerIn: parent
-        text: "◈  PELAGIA"
+        text: root.vertical ? "◈" : "◈  PELAGIA"
         font.pixelSize: 12
-        color: mouse.containsMouse ? "#c4ffe4" : "#70bd98"
+        font.family: root.bar && root.bar.fontFamily ? root.bar.fontFamily : "sans-serif"
+        color: root.barForeground
+        opacity: mouse.containsMouse ? 1.0 : 0.86
     }
+
     MouseArea {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        enabled: !root.underFullscreen
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
         onClicked: function(event) {
@@ -31,5 +42,6 @@ Item {
             }
         }
     }
+
     Process { id: command }
 }

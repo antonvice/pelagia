@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pelagia-wallpaper"
-version = "0.1.0"
+version = "0.1.1"
 description = "Procedural ASCII habitats and a live wallpaper engine for Wayland"
 readme = "README.md"
 requires-python = ">=3.10"

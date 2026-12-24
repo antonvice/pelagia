@@ -2,11 +2,15 @@
   "schemaVersion": 1,
   "id": "antonvice.pelagia",
   "name": "Pelagia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Anton Vice",
   "description": "Living procedural ASCII wallpapers; click to toggle, right-click to switch palettes.",
-  "kinds": ["bar-widget"],
-  "entryPoints": {"barWidget": "omarchy/Widget.qml"},
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "omarchy/Widget.qml"
+  },
   "barWidget": {
     "displayName": "Pelagia",
     "category": "Utilities",
@@ -14,5 +18,6 @@
     "defaultSection": "tray",
     "defaults": {},
     "schema": []
-  }
+  },
+  "license": "MIT"
 }

@@ -15,7 +15,7 @@ def common(p):
     p.add_argument("--no-hud",action="store_true")
 def parser():
     p=argparse.ArgumentParser(prog="pelagia",description=__doc__)
-    p.add_argument("--version",action="version",version="Pelagia 0.1.0")
+    p.add_argument("--version",action="version",version="Pelagia 0.1.1")
     sub=p.add_subparsers(dest="command",required=True)
     sub.add_parser("list",help="List installed scenes and themes")
     for name in ("render","still","run"):

@@ -2,3 +2,5 @@ include manifest.json
 recursive-include omarchy *.qml
 recursive-include scripts *.sh
 recursive-include docs *.png
+
+include preview.png
