@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pelagia-wallpaper"
+version = "0.1.0"
+description = "Procedural ASCII habitats and a live wallpaper engine for Wayland"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.2"]
+license = "MIT"
+authors = [{name = "Anton Vice"}]
+keywords = ["wallpaper", "ascii", "hyprland", "omarchy", "procedural", "aquarium"]
+[project.scripts]
+pelagia = "pelagia.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pelagia = ["assets/*"]
